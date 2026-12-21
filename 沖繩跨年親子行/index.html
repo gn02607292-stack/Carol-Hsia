@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>沖繩親子行總覽</title>
-<meta name="claude:search" content="一份家庭旅行手冊，分成行程、行李清單和規劃對話紀錄三個頁籤。行程按天列出時間、交通和吃買建議；行李清單和出發前待辦可以逐項打勾，進度會記住；對話紀錄以聊天泡泡呈現，可依日期跳轉和搜尋。頁首是海邊插畫，像一本放在手機裡的旅遊筆記。">
+<meta name="claude:search" content="一份家庭旅行手冊，分成行程、行李清單和規劃對話紀錄三個頁籤。行程按天列出時間、交通和吃買建議；出發前待辦可以逐項打勾，行李清單可以瀏覽並連到打勾用的清單頁；對話紀錄以聊天泡泡呈現，可依日期跳轉和搜尋。頁首是海邊插畫，像一本放在手機裡的旅遊筆記。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
@@ -69,9 +69,10 @@ li.task input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(-
 li.task label{cursor:pointer}
 li.task input:checked+label{color:var(--mute);text-decoration:line-through}
 
-.meter{display:flex;align-items:center;gap:12px;margin:14px 0 6px}
-.bar{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .3s}
+a.fact{text-decoration:none}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--me);border-radius:18px;padding:14px 18px;margin:4px 0 16px}
+.go span{flex:1 1 260px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;text-decoration:none}
 .note{font-size:13px;color:var(--mute);margin:0 0 12px}
 
 .search{display:flex;gap:8px;margin:12px 0 4px}
@@ -127,7 +128,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
 <p class="sub">2026/12/30（三）～ 2027/1/2（六）・4 天 3 夜・2 大 1 小</p>
 <div class="facts">
 <div class="fact"><b id="cd">—</b><small id="cdl">出發倒數</small></div>
-<div class="fact"><b id="pk">0/0</b><small>行李已打勾</small></div>
+<a class="fact" href="https://claude.ai/artifact/Absu2FbJM81AUa8CtYUSG4" target="_blank" rel="noopener"><b>去打勾</b><small>行李清單頁</small></a>
 </div>
 </div>
 </header>
@@ -450,8 +451,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
 
 <div class="pane" id="pack">
 <div class="jump scroll"><a href="#k1">先注意這幾件事</a><a href="#k2">出發前要辦</a><a href="#k3">泡奶用品</a><a href="#k4">小孩用品</a><a href="#k5">藥品</a><a href="#k6">大人用品</a><a href="#k7">隨身媽媽包</a></div>
-<div class="meter"><div class="bar"><i id="pkbar"></i></div><strong id="pk2">0/0</strong></div>
-<p class="note" id="sync2">打勾的項目會記住。</p>
+<p class="go"><a class="btn" href="https://claude.ai/artifact/Absu2FbJM81AUa8CtYUSG4" target="_blank" rel="noopener">打開行李清單頁打勾</a><span>打勾、新增和修改都在行李清單頁，會同步到手機和電腦。這裡是 12/21 的內容，只供瀏覽。</span></p>
 <div class="grid">
 <section class="card intro"><p>12/30～1/2，4 天 3 夜｜2 大 1 小，會泡奶</p></section>
 <section class="card" id="k1"><h2>先注意這幾件事</h2><ul>
@@ -461,125 +461,125 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
 <li><strong>奶粉、尿布帶足 4 天份</strong>：過年期間店家營業時間不固定。</li>
 </ul></section>
 <section class="card" id="k2"><h2>出發前要辦</h2><ul>
-<li class="task"><input type="checkbox" id="pd5184ae148" data-k="pd5184ae148"><label for="pd5184ae148">問飯店有沒有熱水壺、能不能借嬰兒床</label></li>
-<li class="task"><input type="checkbox" id="p5559f48289" data-k="p5559f48289"><label for="p5559f48289">問華航推車能不能推到登機門（官網的嬰兒頁沒寫）</label></li>
-<li class="task"><input type="checkbox" id="p1f64f6b5d4" data-k="p1f64f6b5d4"><label for="p1f64f6b5d4">需要嬰兒餐就先訂（起飛 24 小時前）</label></li>
-<li class="task"><input type="checkbox" id="p4851b1387a" data-k="p4851b1387a"><label for="p4851b1387a">辦好駕照日文譯本</label></li>
-<li class="task"><input type="checkbox" id="p051dc9f5f3" data-k="p051dc9f5f3"><label for="p051dc9f5f3">填好三人的 Visit Japan Web（QR Code 先截圖）</label></li>
-<li class="task"><input type="checkbox" id="p3300852e27" data-k="p3300852e27"><label for="p3300852e27">買旅平險和不便險（確認小孩有海外醫療保障）</label></li>
-<li class="task"><input type="checkbox" id="p75479b8b82" data-k="p75479b8b82"><label for="p75479b8b82">記得：要退稅的商品先別拆（1/2 早點到機場，確認完退稅手續再託運）</label></li>
+<li>問飯店有沒有熱水壺、能不能借嬰兒床</li>
+<li>問華航推車能不能推到登機門（官網的嬰兒頁沒寫）</li>
+<li>需要嬰兒餐就先訂（起飛 24 小時前）</li>
+<li>辦好駕照日文譯本</li>
+<li>填好三人的 Visit Japan Web（QR Code 先截圖）</li>
+<li>買旅平險和不便險（確認小孩有海外醫療保障）</li>
+<li>記得：要退稅的商品先別拆（1/2 早點到機場，確認完退稅手續再託運）</li>
 </ul></section>
 <section class="card" id="k3"><h2>泡奶用品</h2><blockquote>
 <p>水煮沸後，照奶粉罐標示的水溫沖泡，試過溫度再喝。瓶裝水選「軟水」，也要煮沸。航程要喝的奶，安檢時主動申報；保溫瓶空瓶過安檢最保險，再到管制區裝水或請空服員幫忙。</p>
 </blockquote>
 <ul>
-<li class="task"><input type="checkbox" id="p2ee3af5cfb" data-k="p2ee3af5cfb"><label for="p2ee3af5cfb">平常喝的奶粉（每天餐數 × 4 天，再多帶 3 餐。一天 3 次約 15 份）</label></li>
-<li class="task"><input type="checkbox" id="p63aa580282" data-k="p63aa580282"><label for="p63aa580282">奶粉分裝盒或分裝袋（每餐先量好）</label></li>
-<li class="task"><input type="checkbox" id="pdbe37c62df" data-k="pdbe37c62df"><label for="pdbe37c62df">奶瓶 2～3 支、備用奶嘴</label></li>
-<li class="task"><input type="checkbox" id="pc561a4c4a7" data-k="pc561a4c4a7"><label for="pc561a4c4a7">保溫瓶 1 支（裝熱水）</label></li>
-<li class="task"><input type="checkbox" id="p99d3169636" data-k="p99d3169636"><label for="p99d3169636">裝冷開水的瓶子（調溫用）</label></li>
-<li class="task"><input type="checkbox" id="p005c69faff" data-k="p005c69faff"><label for="p005c69faff">奶瓶清潔劑、奶瓶刷（旅行裝）</label></li>
-<li class="task"><input type="checkbox" id="p38074ef082" data-k="p38074ef082"><label for="p38074ef082">夾鏈袋或小瀝水墊（晾奶瓶用）</label></li>
-<li class="task"><input type="checkbox" id="p0f84bcdc53" data-k="p0f84bcdc53"><label for="p0f84bcdc53">旅行用快煮壺（飯店沒有熱水壺才帶，要支援日本 100V）</label></li>
+<li>平常喝的奶粉（每天餐數 × 4 天，再多帶 3 餐。一天 3 次約 15 份）</li>
+<li>奶粉分裝盒或分裝袋（每餐先量好）</li>
+<li>奶瓶 2～3 支、備用奶嘴</li>
+<li>保溫瓶 1 支（裝熱水）</li>
+<li>裝冷開水的瓶子（調溫用）</li>
+<li>奶瓶清潔劑、奶瓶刷（旅行裝）</li>
+<li>夾鏈袋或小瀝水墊（晾奶瓶用）</li>
+<li>旅行用快煮壺（飯店沒有熱水壺才帶，要支援日本 100V）</li>
 </ul></section>
 <section class="card" id="k4"><h2>小孩用品</h2><h3>尿布、清潔</h3>
 <ul>
-<li class="task"><input type="checkbox" id="p0a8cb443c9" data-k="p0a8cb443c9"><label for="p0a8cb443c9">尿布約 28 片（一天 6 片加備用）</label></li>
-<li class="task"><input type="checkbox" id="p9521e8f06e" data-k="p9521e8f06e"><label for="p9521e8f06e">濕紙巾 2～3 包</label></li>
-<li class="task"><input type="checkbox" id="peb781fa56b" data-k="peb781fa56b"><label for="peb781fa56b">防水尿布墊、裝髒尿布的袋子</label></li>
-<li class="task"><input type="checkbox" id="pe614d5b2be" data-k="pe614d5b2be"><label for="pe614d5b2be">護臀膏</label></li>
-<li class="task"><input type="checkbox" id="p5e1b04bcb5" data-k="p5e1b04bcb5"><label for="p5e1b04bcb5">沐浴乳、乳液、牙刷牙膏</label></li>
-<li class="task"><input type="checkbox" id="p24470c1db2" data-k="p24470c1db2"><label for="p24470c1db2">兒童防曬</label></li>
+<li>尿布約 28 片（一天 6 片加備用）</li>
+<li>濕紙巾 2～3 包</li>
+<li>防水尿布墊、裝髒尿布的袋子</li>
+<li>護臀膏</li>
+<li>沐浴乳、乳液、牙刷牙膏</li>
+<li>兒童防曬</li>
 </ul>
 <h3>衣服</h3>
 <ul>
-<li class="task"><input type="checkbox" id="p4cb597861f" data-k="p4cb597861f"><label for="p4cb597861f">長袖上衣和長褲 5～6 套（含備用）</label></li>
-<li class="task"><input type="checkbox" id="pc9dbb12f1f" data-k="pc9dbb12f1f"><label for="pc9dbb12f1f">薄外套、防風連帽外套</label></li>
-<li class="task"><input type="checkbox" id="pe25711a808" data-k="pe25711a808"><label for="pe25711a808">睡衣 2 套</label></li>
-<li class="task"><input type="checkbox" id="pf7492dc74f" data-k="pf7492dc74f"><label for="pf7492dc74f">襪子 5～6 雙</label></li>
-<li class="task"><input type="checkbox" id="pf13edf8419" data-k="pf13edf8419"><label for="pf13edf8419">好走的鞋、帽子</label></li>
+<li>長袖上衣和長褲 5～6 套（含備用）</li>
+<li>薄外套、防風連帽外套</li>
+<li>睡衣 2 套</li>
+<li>襪子 5～6 雙</li>
+<li>好走的鞋、帽子</li>
 </ul>
 <h3>吃飯</h3>
 <ul>
-<li class="task"><input type="checkbox" id="p828ab488fd" data-k="p828ab488fd"><label for="p828ab488fd">圍兜、餐具、食物剪</label></li>
-<li class="task"><input type="checkbox" id="p292ddd49ff" data-k="p292ddd49ff"><label for="p292ddd49ff">學習杯</label></li>
-<li class="task"><input type="checkbox" id="pf444ee9e24" data-k="pf444ee9e24"><label for="pf444ee9e24">小孩零食，多帶一些（要無肉的，例如米餅）</label></li>
-<li class="task"><input type="checkbox" id="pd219bb201e" data-k="pd219bb201e"><label for="pd219bb201e">玉米凍乾（帶沒開封的原包裝，入境日本時到植物檢疫櫃台問一下）</label></li>
-<li class="task"><input type="checkbox" id="pcbb1e79642" data-k="pcbb1e79642"><label for="pcbb1e79642">果汁（大部分放託運。飛機上要喝、超過 100ml 的，安檢時先申報，同意才能帶）</label></li>
-<li class="task"><input type="checkbox" id="p2a87a82e13" data-k="p2a87a82e13"><label for="p2a87a82e13">檢查：每樣食物都沒含肉（逐包看成分表，有豬、牛、雞、火腿、肉鬆就不帶。肉粉、雞湯粉、肉類萃取物官方沒寫清楚，也先別帶）</label></li>
-<li class="task"><input type="checkbox" id="p7b53a67e04" data-k="p7b53a67e04"><label for="p7b53a67e04">檢查：每樣食物都能帶進日本（留原包裝，方便看成分。新鮮蔬果、蛋不要帶。不確定的，入境時在海關前先到動物或植物檢疫櫃台問，海關申報單照實填）</label></li>
-<li class="task"><input type="checkbox" id="p1b698446cd" data-k="p1b698446cd"><label for="p1b698446cd">攜帶式餐椅綁帶（選帶）</label></li>
+<li>圍兜、餐具、食物剪</li>
+<li>學習杯</li>
+<li>小孩零食，多帶一些（要無肉的，例如米餅）</li>
+<li>玉米凍乾（帶沒開封的原包裝，入境日本時到植物檢疫櫃台問一下）</li>
+<li>果汁（大部分放託運。飛機上要喝、超過 100ml 的，安檢時先申報，同意才能帶）</li>
+<li>檢查：每樣食物都沒含肉（逐包看成分表，有豬、牛、雞、火腿、肉鬆就不帶。肉粉、雞湯粉、肉類萃取物官方沒寫清楚，也先別帶）</li>
+<li>檢查：每樣食物都能帶進日本（留原包裝，方便看成分。新鮮蔬果、蛋不要帶。不確定的，入境時在海關前先到動物或植物檢疫櫃台問，海關申報單照實填）</li>
+<li>攜帶式餐椅綁帶（選帶）</li>
 </ul>
 <h3>外出、睡覺</h3>
 <ul>
-<li class="task"><input type="checkbox" id="p80f4ee1cd1" data-k="p80f4ee1cd1"><label for="p80f4ee1cd1">推車、雨罩、防風毯</label></li>
-<li class="task"><input type="checkbox" id="pb710785081" data-k="pb710785081"><label for="pb710785081">揹巾（瀬長島階梯多）</label></li>
-<li class="task"><input type="checkbox" id="pcf2b492c56" data-k="pcf2b492c56"><label for="pcf2b492c56">防走失背包或手環</label></li>
-<li class="task"><input type="checkbox" id="p1c4b23a176" data-k="p1c4b23a176"><label for="p1c4b23a176">安撫物、睡前書、小玩具、貼紙</label></li>
-<li class="task"><input type="checkbox" id="p434fc570c6" data-k="p434fc570c6"><label for="p434fc570c6">充氣床邊護欄（借不到嬰兒床才帶）</label></li>
+<li>推車、雨罩、防風毯</li>
+<li>揹巾（瀬長島階梯多）</li>
+<li>防走失背包或手環</li>
+<li>安撫物、睡前書、小玩具、貼紙</li>
+<li>充氣床邊護欄（借不到嬰兒床才帶）</li>
 </ul></section>
 <section class="card" id="k5"><h2>藥品</h2><blockquote>
 <p>日本對部分鼻塞感冒藥的成分有限制。保留原包裝，出發前先問藥師。</p>
 </blockquote>
 <ul>
-<li class="task"><input type="checkbox" id="pe9b6eb5145" data-k="pe9b6eb5145"><label for="pe9b6eb5145">小孩的退燒藥和餵藥器</label></li>
-<li class="task"><input type="checkbox" id="pce0bb2231c" data-k="pce0bb2231c"><label for="pce0bb2231c">耳溫槍（耳套也帶幾個）</label></li>
-<li class="task"><input type="checkbox" id="pb1df1b1414" data-k="pb1df1b1414"><label for="pb1df1b1414">小糖粒（小孩吃的，預防感冒）</label></li>
-<li class="task"><input type="checkbox" id="p0eb3220b28" data-k="p0eb3220b28"><label for="p0eb3220b28">小孩的腸胃藥、感冒藥（先問醫師要不要備）</label></li>
-<li class="task"><input type="checkbox" id="pbfd18dfefb" data-k="pbfd18dfefb"><label for="pbfd18dfefb">小孩的常用藥或過敏藥（附藥袋或處方）</label></li>
-<li class="task"><input type="checkbox" id="p590fe61aff" data-k="p590fe61aff"><label for="p590fe61aff">生理食鹽水、吸鼻器</label></li>
-<li class="task"><input type="checkbox" id="pca2193f931" data-k="pca2193f931"><label for="pca2193f931">蚊蟲藥膏、OK 繃</label></li>
-<li class="task"><input type="checkbox" id="p21e8903306" data-k="p21e8903306"><label for="p21e8903306">外用藥</label></li>
-<li class="task"><input type="checkbox" id="p174c08ffcd" data-k="p174c08ffcd"><label for="p174c08ffcd">小孩防蚊液（超過 100ml 放託運）</label></li>
-<li class="task"><input type="checkbox" id="pd786b19ce9" data-k="pd786b19ce9"><label for="pd786b19ce9">其他醫藥備品</label></li>
-<li class="task"><input type="checkbox" id="pcfd5837a1c" data-k="pcfd5837a1c"><label for="pcfd5837a1c">艾草包（裡面是乾燥艾草的話，入境日本可能要檢疫證明。沒問清楚就別帶；帶了要在植物檢疫櫃台申報）</label></li>
-<li class="task"><input type="checkbox" id="p244dbc75cf" data-k="p244dbc75cf"><label for="p244dbc75cf">大人的止痛藥、腸胃藥、感冒藥、暈車藥</label></li>
-<li class="task"><input type="checkbox" id="p6a846f106c" data-k="p6a846f106c"><label for="p6a846f106c">個人用藥</label></li>
+<li>小孩的退燒藥和餵藥器</li>
+<li>耳溫槍（耳套也帶幾個）</li>
+<li>小糖粒（小孩吃的，預防感冒）</li>
+<li>小孩的腸胃藥、感冒藥（先問醫師要不要備）</li>
+<li>小孩的常用藥或過敏藥（附藥袋或處方）</li>
+<li>生理食鹽水、吸鼻器</li>
+<li>蚊蟲藥膏、OK 繃</li>
+<li>外用藥</li>
+<li>小孩防蚊液（超過 100ml 放託運）</li>
+<li>其他醫藥備品</li>
+<li>艾草包（裡面是乾燥艾草的話，入境日本可能要檢疫證明。沒問清楚就別帶；帶了要在植物檢疫櫃台申報）</li>
+<li>大人的止痛藥、腸胃藥、感冒藥、暈車藥</li>
+<li>個人用藥</li>
 </ul></section>
 <section class="card" id="k6"><h2>大人用品</h2><blockquote>
 <p>那霸 12 月平均約 18～19℃，海邊風大，洋蔥式穿法最方便。</p>
 </blockquote>
 <h3>證件、錢</h3>
 <ul>
-<li class="task"><input type="checkbox" id="p97e3901984" data-k="p97e3901984"><label for="p97e3901984">三人護照（小孩也要一本）</label></li>
-<li class="task"><input type="checkbox" id="peb5921eab2" data-k="peb5921eab2"><label for="peb5921eab2">駕照正本和日文譯本（12/31 取車要用）</label></li>
-<li class="task"><input type="checkbox" id="p2d3e81f24b" data-k="p2d3e81f24b"><label for="p2d3e81f24b">信用卡 2 張</label></li>
-<li class="task"><input type="checkbox" id="p69347e0b27" data-k="p69347e0b27"><label for="p69347e0b27">日幣現金、交通 IC 卡</label></li>
-<li class="task"><input type="checkbox" id="pca3b3eab95" data-k="pca3b3eab95"><label for="pca3b3eab95">機票、飯店、租車、餐廳預約截圖</label></li>
+<li>三人護照（小孩也要一本）</li>
+<li>駕照正本和日文譯本（12/31 取車要用）</li>
+<li>信用卡 2 張</li>
+<li>日幣現金、交通 IC 卡</li>
+<li>機票、飯店、租車、餐廳預約截圖</li>
 </ul>
 <h3>衣服</h3>
 <ul>
-<li class="task"><input type="checkbox" id="p7a678e2405" data-k="p7a678e2405"><label for="p7a678e2405">長袖或薄針織 4 件</label></li>
-<li class="task"><input type="checkbox" id="pa5313cf070" data-k="pa5313cf070"><label for="pa5313cf070">長褲 2～3 件</label></li>
-<li class="task"><input type="checkbox" id="p4bdce21f57" data-k="p4bdce21f57"><label for="p4bdce21f57">防風外套</label></li>
-<li class="task"><input type="checkbox" id="p97a90d8964" data-k="p97a90d8964"><label for="p97a90d8964">內衣褲和襪子 4～5 套</label></li>
-<li class="task"><input type="checkbox" id="pcd5bdb37ab" data-k="pcd5bdb37ab"><label for="pcd5bdb37ab">睡衣、好走的鞋</label></li>
+<li>長袖或薄針織 4 件</li>
+<li>長褲 2～3 件</li>
+<li>防風外套</li>
+<li>內衣褲和襪子 4～5 套</li>
+<li>睡衣、好走的鞋</li>
 </ul>
 <h3>電器、雜物</h3>
 <ul>
-<li class="task"><input type="checkbox" id="p8434eb9e5a" data-k="p8434eb9e5a"><label for="p8434eb9e5a">手機、充電器、充電線</label></li>
-<li class="task"><input type="checkbox" id="pf2f32e2063" data-k="pf2f32e2063"><label for="pf2f32e2063">行動電源（放隨身包）</label></li>
-<li class="task"><input type="checkbox" id="p8b9a631bb4" data-k="p8b9a631bb4"><label for="p8b9a631bb4">車用充電器、手機架</label></li>
-<li class="task"><input type="checkbox" id="p6f9ce2c613" data-k="p6f9ce2c613"><label for="p6f9ce2c613">eSIM 或漫遊</label></li>
-<li class="task"><input type="checkbox" id="p4114d13fac" data-k="p4114d13fac"><label for="p4114d13fac">轉接頭（有三孔插頭才需要）</label></li>
-<li class="task"><input type="checkbox" id="ped0cd0160b" data-k="ped0cd0160b"><label for="ped0cd0160b">盥洗和保養用品</label></li>
-<li class="task"><input type="checkbox" id="p217031538f" data-k="p217031538f"><label for="p217031538f">隱形眼鏡、生理用品、刮鬍刀</label></li>
-<li class="task"><input type="checkbox" id="p142ddb4602" data-k="p142ddb4602"><label for="p142ddb4602">雨傘、太陽眼鏡（折疊傘比較好帶）</label></li>
-<li class="task"><input type="checkbox" id="pe4e6bf3c36" data-k="pe4e6bf3c36"><label for="pe4e6bf3c36">環保袋、洗衣袋</label></li>
-<li class="task"><input type="checkbox" id="p4b178d4518" data-k="p4b178d4518"><label for="p4b178d4518">折疊大袋或空行李箱（裝福袋用）</label></li>
-<li class="task"><input type="checkbox" id="p8e2c6e8210" data-k="p8e2c6e8210"><label for="p8e2c6e8210">行李秤</label></li>
+<li>手機、充電器、充電線</li>
+<li>行動電源（放隨身包）</li>
+<li>車用充電器、手機架</li>
+<li>eSIM 或漫遊</li>
+<li>轉接頭（有三孔插頭才需要）</li>
+<li>盥洗和保養用品</li>
+<li>隱形眼鏡、生理用品、刮鬍刀</li>
+<li>雨傘、太陽眼鏡（折疊傘比較好帶）</li>
+<li>環保袋、洗衣袋</li>
+<li>折疊大袋或空行李箱（裝福袋用）</li>
+<li>行李秤</li>
 </ul></section>
 <section class="card" id="k7"><h2>隨身媽媽包</h2><blockquote>
 <p>12/30 中午到飯店只能先寄放行李，15:00 才能入住。這包要撐得過整個下午。</p>
 </blockquote>
 <ul>
-<li class="task"><input type="checkbox" id="p626f96a598" data-k="p626f96a598"><label for="p626f96a598">2～3 餐奶粉、奶瓶、空保溫瓶</label></li>
-<li class="task"><input type="checkbox" id="p9751d38efe" data-k="p9751d38efe"><label for="p9751d38efe">尿布 6 片、濕紙巾、尿布墊</label></li>
-<li class="task"><input type="checkbox" id="p4a8c462a36" data-k="p4a8c462a36"><label for="p4a8c462a36">小孩衣服 2 套、大人備用上衣 1 件</label></li>
-<li class="task"><input type="checkbox" id="p1c5db49390" data-k="p1c5db49390"><label for="p1c5db49390">薄毯</label></li>
-<li class="task"><input type="checkbox" id="pdd3a8d8bfb" data-k="pdd3a8d8bfb"><label for="pdd3a8d8bfb">零食、玩具</label></li>
-<li class="task"><input type="checkbox" id="pe9b2d6ec35" data-k="pe9b2d6ec35"><label for="pe9b2d6ec35">退燒藥</label></li>
-<li class="task"><input type="checkbox" id="pdcff78b4fb" data-k="pdcff78b4fb"><label for="pdcff78b4fb">護照、錢包、手機、行動電源</label></li>
+<li>2～3 餐奶粉、奶瓶、空保溫瓶</li>
+<li>尿布 6 片、濕紙巾、尿布墊</li>
+<li>小孩衣服 2 套、大人備用上衣 1 件</li>
+<li>薄毯</li>
+<li>零食、玩具</li>
+<li>退燒藥</li>
+<li>護照、錢包、手機、行動電源</li>
 </ul>
 <hr />
 <p>數量是估算，請照小孩平常的用量調整。規定參考：<a href="https://www.china-airlines.com/tw/zh/prepare-for-the-fly/special-assistance/pregnant-and-child?tab=Infant" target="_blank" rel="noopener">華航嬰兒規定</a>、<a href="https://www.maff.go.jp/aqs/languages/bring_meat_cn_han.html" target="_blank" rel="noopener">日本動物檢疫所</a>、<a href="https://udn.com/news/story/7266/9414240" target="_blank" rel="noopener">行動電源報導</a>、<a href="https://www.caa.gov.tw/FileAtt.ashx?lang=1&amp;id=5445" target="_blank" rel="noopener">民航局安檢問答（較舊版本）</a>、<a href="https://news.tvbs.com.tw/life/3051373" target="_blank" rel="noopener">退稅新制報導</a>。</p></section>
@@ -4518,15 +4518,11 @@ const boxes=$$('input[data-k]'), LS='oki-ticks';
 let db=null;
 const readLocal=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}};
 const writeLocal=(k,v)=>{try{const o=readLocal();o[k]=v;localStorage.setItem(LS,JSON.stringify(o))}catch(e){}};
-function count(){
-  const p=boxes.filter(b=>b.dataset.k[0]==='p'), d=p.filter(b=>b.checked).length, t=d+'/'+p.length;
-  $('#pk').textContent=t;$('#pk2').textContent=t;$('#pkbar').style.width=(p.length?d/p.length*100:0)+'%';
-}
-function apply(o){for(const b of boxes)if(b.dataset.k in o)b.checked=!!o[b.dataset.k];count()}
-function say(t){$('#sync1').textContent=t;$('#sync2').textContent=t}
+function apply(o){for(const b of boxes)if(b.dataset.k in o)b.checked=!!o[b.dataset.k]}
+function say(t){$('#sync1').textContent=t}
 apply(readLocal());
 for(const b of boxes)b.addEventListener('change',()=>{
-  const k=b.dataset.k;writeLocal(k,b.checked);count();
+  const k=b.dataset.k;writeLocal(k,b.checked);
   if(db)db.doc('ticks/'+k).set({k,done:b.checked,at:Date.now()}).catch(()=>say('這次沒同步成功，已先存在這台裝置。'));
 });
 const use=window.claude&&window.claude.use;

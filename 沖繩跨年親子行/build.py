@@ -28,7 +28,9 @@ def md(text, scope):
     lines = []
     for ln in text.split("\n"):
         m = TASK_RE.match(ln)
-        if m:
+        if m and scope == "p":
+            ln = f"{m.group(1)}- {m.group(3)}"  # 行李清單只供瀏覽，打勾在行李清單頁
+        elif m:
             ln = f"{m.group(1)}- ⟦T:{key(scope, m.group(3))}:{'1' if m.group(2) != ' ' else '0'}⟧ {m.group(3)}"
         lines.append(ln)
     out = markdown.markdown("\n".join(lines), extensions=["tables", "sane_lists", "nl2br"])

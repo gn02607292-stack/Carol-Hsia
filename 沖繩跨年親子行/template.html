@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>沖繩親子行總覽</title>
-<meta name="claude:search" content="一份家庭旅行手冊，分成行程、行李清單和規劃對話紀錄三個頁籤。行程按天列出時間、交通和吃買建議；行李清單和出發前待辦可以逐項打勾，進度會記住；對話紀錄以聊天泡泡呈現，可依日期跳轉和搜尋。頁首是海邊插畫，像一本放在手機裡的旅遊筆記。">
+<meta name="claude:search" content="一份家庭旅行手冊，分成行程、行李清單和規劃對話紀錄三個頁籤。行程按天列出時間、交通和吃買建議；出發前待辦可以逐項打勾，行李清單可以瀏覽並連到打勾用的清單頁；對話紀錄以聊天泡泡呈現，可依日期跳轉和搜尋。頁首是海邊插畫，像一本放在手機裡的旅遊筆記。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
@@ -69,9 +69,10 @@ li.task input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(-
 li.task label{cursor:pointer}
 li.task input:checked+label{color:var(--mute);text-decoration:line-through}
 
-.meter{display:flex;align-items:center;gap:12px;margin:14px 0 6px}
-.bar{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .3s}
+a.fact{text-decoration:none}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--me);border-radius:18px;padding:14px 18px;margin:4px 0 16px}
+.go span{flex:1 1 260px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;text-decoration:none}
 .note{font-size:13px;color:var(--mute);margin:0 0 12px}
 
 .search{display:flex;gap:8px;margin:12px 0 4px}
@@ -127,7 +128,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
 <p class="sub">2026/12/30（三）～ 2027/1/2（六）・4 天 3 夜・2 大 1 小</p>
 <div class="facts">
 <div class="fact"><b id="cd">—</b><small id="cdl">出發倒數</small></div>
-<div class="fact"><b id="pk">0/0</b><small>行李已打勾</small></div>
+<a class="fact" href="https://claude.ai/artifact/Absu2FbJM81AUa8CtYUSG4" target="_blank" rel="noopener"><b>去打勾</b><small>行李清單頁</small></a>
 </div>
 </div>
 </header>
@@ -147,8 +148,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
 
 <div class="pane" id="pack">
 <div class="jump scroll">{{PACK_NAV}}</div>
-<div class="meter"><div class="bar"><i id="pkbar"></i></div><strong id="pk2">0/0</strong></div>
-<p class="note" id="sync2">打勾的項目會記住。</p>
+<p class="go"><a class="btn" href="https://claude.ai/artifact/Absu2FbJM81AUa8CtYUSG4" target="_blank" rel="noopener">打開行李清單頁打勾</a><span>打勾、新增和修改都在行李清單頁，會同步到手機和電腦。這裡是 12/21 的內容，只供瀏覽。</span></p>
 <div class="grid">
 {{PACK}}
 </div>
@@ -201,15 +201,11 @@ const boxes=$$('input[data-k]'), LS='oki-ticks';
 let db=null;
 const readLocal=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}};
 const writeLocal=(k,v)=>{try{const o=readLocal();o[k]=v;localStorage.setItem(LS,JSON.stringify(o))}catch(e){}};
-function count(){
-  const p=boxes.filter(b=>b.dataset.k[0]==='p'), d=p.filter(b=>b.checked).length, t=d+'/'+p.length;
-  $('#pk').textContent=t;$('#pk2').textContent=t;$('#pkbar').style.width=(p.length?d/p.length*100:0)+'%';
-}
-function apply(o){for(const b of boxes)if(b.dataset.k in o)b.checked=!!o[b.dataset.k];count()}
-function say(t){$('#sync1').textContent=t;$('#sync2').textContent=t}
+function apply(o){for(const b of boxes)if(b.dataset.k in o)b.checked=!!o[b.dataset.k]}
+function say(t){$('#sync1').textContent=t}
 apply(readLocal());
 for(const b of boxes)b.addEventListener('change',()=>{
-  const k=b.dataset.k;writeLocal(k,b.checked);count();
+  const k=b.dataset.k;writeLocal(k,b.checked);
   if(db)db.doc('ticks/'+k).set({k,done:b.checked,at:Date.now()}).catch(()=>say('這次沒同步成功，已先存在這台裝置。'));
 });
 const use=window.claude&&window.claude.use;
